@@ -1,0 +1,25 @@
+.backdrop {
+  composes: stream from "./Loader.module.css";
+  position: fixed;
+}
+
+.portrait {
+  composes: box from "./Loader.module.css";
+  animation-duration: 21s;
+  animation-iteration-count: infinite;
+}
+
+.sparkle {
+  position: absolute;
+  fill: currentColor;
+  animation: glimmer ease-in-out infinite;
+}
+
+@keyframes glimmer {
+  0%, 100% { opacity: .2; transform: translateY(3px) scale(.65); }
+  50% { opacity: .95; transform: translateY(-4px) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle { animation: none; opacity: .65; }
+}

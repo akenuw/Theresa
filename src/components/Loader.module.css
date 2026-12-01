@@ -1,0 +1,106 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(155deg, #ffe5ec, #f8e9f3 50%, #eadffe);
+}
+
+.stream {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+.box {
+  position: absolute;
+  top: 100%;
+  left: var(--lane);
+  width: clamp(58px, 14vw, 120px);
+  aspect-ratio: 3 / 4;
+  border: 3px solid white;
+  border-radius: 12px;
+  background: #fff1f5;
+  overflow: hidden;
+  box-shadow: 0 6px 18px #75274c25;
+  animation: float-up 6s linear var(--delay) 2 both;
+}
+
+.floatingHeart {
+  position: absolute;
+  top: 100%;
+  left: var(--lane);
+  color: #de6590;
+  animation: float-up 15s linear var(--delay) infinite both;
+}
+
+.floatingHeart svg {
+  display: block;
+  fill: #ffb7ce;
+  animation: heartbeat 1.6s ease-in-out var(--delay) infinite;
+}
+
+@keyframes heartbeat {
+  0%, 40%, 100% { transform: scale(1); }
+  12% { transform: scale(1.22); }
+  24% { transform: scale(1.04); }
+  32% { transform: scale(1.14); }
+}
+
+.box img, .box video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes float-up {
+  from { transform: translate(-50%, 12%) rotate(var(--tilt)); }
+  to { transform: translate(-50%, calc(-100cqh - 125%)) rotate(var(--tilt)); }
+}
+
+.message {
+  position: relative;
+  width: min(75vw, 19rem);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: #ab245d;
+  background: #fffcfd;
+  border: 3px solid #fbcfe8;
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 40px #a63f7417;
+}
+
+.message p { margin: .75rem 0; font-size: 1.25rem; font-weight: bold; }
+.hearts { display: flex; justify-content: center; gap: .55rem; }
+.progressHeart { position: relative; display: grid; }
+.progressHeart svg { width: 2rem; height: 2rem; }
+.fill {
+  position: absolute;
+  inset: 0;
+  fill: currentColor;
+  animation-name: fill-heart;
+  animation-fill-mode: both;
+}
+
+/* The silhouette stays still while its color rises one step per second. */
+@keyframes fill-heart {
+  from { clip-path: inset(100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatingHeart { display: none; }
+  .box { animation: none; transform: translate(-50%, -50%) rotate(var(--tilt)); }
+  .box:nth-child(1) { top: 24%; }
+  .box:nth-child(2) { top: 18%; }
+  .box:nth-child(3) { top: 81%; }
+  .box:nth-child(4) { top: 73%; }
+  .box:nth-child(5) { top: 58%; }
+  .box video { display: none; }
+}
