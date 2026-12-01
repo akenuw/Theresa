@@ -14,27 +14,28 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true)
   const audioRef = useRef(null)
 
-  const startCelebration = () => {
-    setIsBirthday(true)
-    // Play the song
-    if (audioRef.current) {
-      audioRef.current.volume = 0.8;
-      audioRef.current.play().catch((e) => {
-        console.log("Autoplay prevented, user interaction needed", e)
-      })
-    }
-  }
+  const [started, setStarted] = useState(false)
+  const [musicFailed, setMusicFailed] = useState(false)
 
-  if (isLoading) {
-    return (
-      <Loader onComplete={() => setIsLoading(false)} />
-    )
+  const startPresentation = () => {
+    const audio = audioRef.current
+    audio.volume = 0.8
+    audio.play().catch(() => setMusicFailed(true))
+    setStarted(true)
   }
 
   return (
     <>
-      <audio ref={audioRef} src="/birthday.mp3" preload="auto" loop />
-      {isBirthday ? (
+      <audio ref={audioRef} src="./headlines.mp3" preload="auto" loop controls={musicFailed}
+        className={musicFailed ? "fixed bottom-4 left-4 z-50" : undefined} />
+      {!started ? (
+        <main className="birthday-start-screen">
+          <button type="button" onClick={startPresentation}
+            className="cursor-pointer rounded-full bg-rose-700 px-8 py-4 font-semibold text-white">
+            Start with music
+          </button>
+        </main>
+      ) : isLoading ? <Loader onComplete={() => setIsLoading(false)} /> : isBirthday ? (
         <main className="min-h-screen bg-gradient-to-b from-rose-100 to-purple-100 flex flex-col items-center justify-center px-6 py-16 sm:p-8 overflow-hidden">
           <BirthdayBackdrop />
           <Confetti />
@@ -54,7 +55,7 @@ export default function Home() {
           </motion.div>
 
         </main>
-      ) : <SpecialDay onContinue={startCelebration} />}
+      ) : <SpecialDay onContinue={() => setIsBirthday(true)} />}
     </>
   )
 }
